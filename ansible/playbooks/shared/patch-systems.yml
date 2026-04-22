@@ -1,0 +1,30 @@
+- name: Upgrade all packages on all servers
+  hosts: all
+  become: yes
+  serial: 2                  # upgrade 2 hosts at a time (rolling)
+
+  pre_tasks:
+    - name: Ping check before upgrade
+      ping:
+
+    - name: Print OS info
+      debug:
+        msg: "Host: {{ inventory_hostname }} | OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+  roles:
+    - upgrade-all-packages
+
+  post_tasks:
+    - name: Confirm host is back online
+      wait_for_connection:
+        timeout: 60
+
+    - name: Print upgrade result (Debian)
+      debug:
+        msg: "{{ apt_result.stdout_lines | default('No output') }}"
+      when: ansible_os_family == "Debian"
+
+    - name: Print upgrade result (RedHat)
+      debug:
+        msg: "{{ dnf_result.results | default('No output') }}"
+      when: ansible_os_family == "RedHat"

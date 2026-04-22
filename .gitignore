@@ -1,0 +1,37 @@
+# Local .terraform directories
+**/.terraform/*
+
+# Lock files (optional: some teams commit this for reproducibility)
+# .terraform.lock.hcl
+
+# State files - NEVER commit these
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Vars files with secrets
+*.tfvars
+*.tfvars.json
+
+# Keep examples
+!*.tfvars.example
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Vagrant specific
+# Ignore the local Vagrant state directory
+.vagrant/
+
+# Ignore downloaded Vagrant boxes (these are large image files)
+*.box
+
+# Ignore Vagrant crash logs
+vagrant_crash.log
